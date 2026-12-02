@@ -548,7 +548,13 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
 }
 .prod__desc p { margin: 0; }
 .prod:hover .prod__desc, .prod:focus-within .prod__desc { transform: none; opacity: 1; }
-@media (hover: none) { .prod__desc { transform: none; opacity: 1; } }
+/* Celular/tablet (sem mouse): foto limpa; a descrição só aparece ao tocar na foto */
+@media (hover: none) {
+  .prod:hover .prod__desc, .prod:focus-within .prod__desc { transform: translateY(35%); opacity: 0; }
+  .prod:hover .prod__media img { transform: none; }
+  .prod__media { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .prod.is-desc-open .prod__desc { transform: none; opacity: 1; }
+}
 
 .prod__badge {
   position: absolute; top: 12px; left: 12px; z-index: 1;

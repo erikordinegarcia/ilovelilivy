@@ -24,6 +24,18 @@
     a.rel = 'noopener';
   });
 
+  // Celular: tocar na foto do produto mostra/esconde a descrição
+  if (window.matchMedia('(hover: none)').matches) {
+    document.addEventListener('click', function (e) {
+      var media = e.target.closest('.prod__media');
+      if (!media || !media.querySelector('.prod__desc')) return;
+      var card = media.closest('.prod');
+      var abrir = !card.classList.contains('is-desc-open');
+      document.querySelectorAll('.prod.is-desc-open').forEach(function (c) { c.classList.remove('is-desc-open'); });
+      if (abrir) card.classList.add('is-desc-open');
+    });
+  }
+
   // Perguntas frequentes (abre uma por vez)
   var faqItems = document.querySelectorAll('.faq__item');
   faqItems.forEach(function (item) {
