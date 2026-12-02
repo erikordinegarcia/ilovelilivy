@@ -24,6 +24,23 @@
     a.rel = 'noopener';
   });
 
+  // Perguntas frequentes (abre uma por vez)
+  var faqItems = document.querySelectorAll('.faq__item');
+  faqItems.forEach(function (item) {
+    var btn = item.querySelector('.faq__question');
+    btn.addEventListener('click', function () {
+      var aberto = item.classList.contains('is-open');
+      faqItems.forEach(function (outro) {
+        outro.classList.remove('is-open');
+        outro.querySelector('.faq__question').setAttribute('aria-expanded', 'false');
+      });
+      if (!aberto) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
   // Ano no rodapé
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
