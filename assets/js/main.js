@@ -125,6 +125,11 @@
   };
   var cfg = window.LILIVY_CONFIG || { descontoAVista: 0, parcelasMax: 3 };
   var temSupabase = typeof supabaseClient !== 'undefined' && !!supabaseClient;
+  // Produtos com mais de uma opção: o preço aparece como "A partir de R$ ..."
+  // (id do produto no Supabase)
+  var PRECO_A_PARTIR = [
+    'bef13630-0e3c-46bf-815c-353cac66b1fd' // Riviera Pink 5mm e Riviera Rosé 4mm
+  ];
 
   function brl(v) {
     return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -141,6 +146,7 @@
   // Registro do Supabase -> formato usado nos cards
   function doBanco(p) {
     return {
+      id: p.id,
       cat: p.category,
       nome: p.name,
       descricao: p.description || '',
@@ -184,7 +190,7 @@
         : Math.round(p.preco * (1 - (cfg.descontoAVista || 0)) * 100) / 100;
       var parcela = typeof p.parcela === 'number' ? p.parcela
         : Math.floor(Math.round(aVista * 100) / cfg.parcelasMax) / 100;
-      precos = '<p class="prod__price">' + brl(p.preco) + '</p>' +
+      precos = '<p class="prod__price">' + (PRECO_A_PARTIR.indexOf(p.id) > -1 ? '<small>A partir de</small> ' : '') + brl(p.preco) + '</p>' +
         (aVista < p.preco ? '<p class="prod__cash"><strong>' + brl(aVista) + '</strong> à vista com desconto</p>' : '') +
         '<p class="prod__install">ou ' + cfg.parcelasMax + 'x de ' + brl(parcela) + ' sem juros</p>';
     } else {
